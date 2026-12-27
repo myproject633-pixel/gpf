@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gram Panchayat Payroll Reports</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+
+      --emerald: #0f766e;
+      --emerald-dark: #064e3b;
+      --emerald-soft: #ecfdf5;
+      --indigo: #4338ca;
+      --indigo-soft: #eef2ff;
+      --blue: #0369a1;
+      --blue-soft: #f0f9ff;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --violet: #6d28d9;
+      --violet-soft: #f5f3ff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      margin: 0;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ============ COLORFUL HEADER & SUBMENU NAV ============ */
+    .site-header {
+      background: linear-gradient(120deg, #064e3b 0%, #0f766e 48%, #1d4ed8 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+    .header-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 0 22px;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .brand-text h1 {
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-text p {
+      margin: 1px 0 0;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.82);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-item {
+      position: relative;
+    }
+    .nav-link {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.92);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-link:hover,
+    .nav-link.active,
+    .nav-item.open > .nav-link {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+    .nav-link.refresh-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      margin-left: 6px;
+    }
+    .nav-link.refresh-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    /* Dropdown Submenu */
+    .submenu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 240px;
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
+      padding: 6px;
+      display: none;
+      z-index: 80;
+    }
+    .nav-item.open .submenu {
+      display: block;
+    }
+    .submenu-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--subtle);
+      padding: 6px 12px 4px;
+    }
+    .submenu button {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .submenu button:hover {
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+    }
+    .submenu button.active {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-weight: 700;
+    }
+    .submenu .sub-hint {
+      font-size: 11px;
+      color: var(--subtle);
+      font-weight: 400;
+    }
+
+    .mobile-toggle {
+      display: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 22px 22px 54px;
+    }
+
+    /* ============ HERO STRIP ON HOME PAGE ============ */
+    .hero-banner {
+      background: linear-gradient(115deg, #ecfdf5 0%, #eff6ff 55%, #eef2ff 100%);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .hero-banner h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+    .hero-banner p {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: #334155;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ============ COLORFUL KPI CARDS ============ */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .kpi::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--kpi-color, var(--emerald));
+    }
+    .kpi.indigo { --kpi-color: var(--indigo); background: linear-gradient(180deg, #f5f7ff 0%, #ffffff 42%); }
+    .kpi.teal { --kpi-color: var(--emerald); background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 42%); }
+    .kpi.blue { --kpi-color: var(--blue); background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 42%); }
+    .kpi.amber { --kpi-color: var(--amber); background: linear-gradient(180deg, #fffbeb 0%, #ffffff 42%); }
+    .kpi.rose { --kpi-color: var(--rose); background: linear-gradient(180deg, #fff1f2 0%, #ffffff 42%); }
+    .kpi.emerald { --kpi-color: #059669; background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 42%); }
+
+    .kpi .label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .kpi .value {
+      margin-top: 6px;
+      font-size: 21px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .kpi .sub {
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--subtle);
+    }
+    .kpi.emerald .value { color: #065f46; }
+    .kpi.indigo .value { color: #312e81; }
+    .kpi.rose .value { color: #9f1239; }
+
+    /* ============ PANELS & FILTER BAR ============ */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .section-head .desc {
+      font-size: 12px;
+      color: var(--subtle);
+      margin-top: 2px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 175px;
+    }
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    select, input[type="text"] {
+      height: 38px;
+      padding: 0 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+    }
+    select:focus, input[type="text"]:focus {
+      outline: 2px solid rgba(15, 118, 110, 0.25);
+      border-color: var(--emerald);
+    }
+
+    .btn {
+      height: 38px;
+      padding: 0 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: #f8fafc; border-color: #94a3b8; }
+    .btn-primary {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--emerald-dark); }
+    .btn-indigo {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #fff;
+    }
+    .btn-indigo:hover { background: #3730a3; }
+    .btn-amber {
+      background: #d97706;
+      border-color: #d97706;
+      color: #fff;
+    }
+    .btn-amber:hover { background: #b45309; }
+    .btn-sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+    .actions-right {
+      margin-left: auto;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ============ SUBTABS ============ */
+    .subtabs {
+      display: inline-flex;
+      gap: 4px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 8px;
+    }
+    .subtab {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .subtab.active {
+      background: #fff;
+      color: var(--indigo);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+    }
+
+    /* ============ COLORFUL DATA TABLES ============ */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    thead th {
+      background: #1e293b;
+      color: #f8fafc;
+      font-weight: 600;
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid #334155;
+      white-space: nowrap;
+    }
+    thead.emerald-head th { background: #0f766e; border-bottom-color: #115e59; }
+    thead.indigo-head th { background: #3730a3; border-bottom-color: #312e81; }
+    thead.rose-head th { background: #9f1239; border-bottom-color: #881337; }
+    thead.blue-head th { background: #075985; border-bottom-color: #0c4a6e; }
+
+    tbody td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      white-space: nowrap;
+    }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    tbody tr:hover { background: #ecfdf5; }
+    tfoot td {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+      padding: 10px;
+      border-top: 2px solid #94a3b8;
+      white-space: nowrap;
+    }
+    .num {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .net-cell {
+      font-weight: 700;
+      color: #065f46;
+    }
+    .emp-count-cell {
+      font-weight: 700;
+      color: #3730a3;
+    }
+
+    /* ============ BAR CHART VISUALS (PURE CSS) ============ */
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .bar-row {
+      margin-bottom: 10px;
+    }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+    .bar-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* ============ PROFILE & PRINT CENTER GRID ============ */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      border-radius: 10px;
+      background: linear-gradient(120deg, #f0f9ff 0%, #f5f3ff 100%);
+      border: 1px solid #dbeafe;
+    }
+    .profile-item .k { font-size: 11px; color: var(--subtle); font-weight: 600; }
+    .profile-item .v { font-size: 13.5px; font-weight: 700; color: var(--text); }
+
+    .print-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .print-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .print-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 4px;
+      background: var(--card-accent, var(--emerald));
+    }
+    .print-card h3 { font-size: 15px; font-weight: 700; color: #0f172a; }
+    .print-card p { margin: 0; font-size: 12.5px; color: var(--muted); flex: 1; }
+
+    /* ============ STATUS & ERROR ============ */
+    .status-box {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .error-box {
+      padding: 14px 16px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+
+    /* ============ PRINT-ONLY HEADER & SIGNATURE FOOTER ============ */
+    .print-header {
+      display: none;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 10px;
+      text-align: center;
+    }
+    .print-header h2 { font-size: 18px; color: #000; }
+    .print-header .print-meta { font-size: 11px; color: #334155; margin-top: 4px; }
+
+    .print-signatures {
+      display: none;
+      margin-top: 34px;
+      justify-content: space-between;
+      gap: 24px;
+      font-size: 11px;
+      color: #0f172a;
+    }
+    .sig-box {
+      flex: 1;
+      text-align: center;
+      border-top: 1px solid #334155;
+      padding-top: 6px;
+      font-weight: 600;
+    }
+
+    .footer {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 16px 22px 28px;
+      font-size: 12px;
+      color: var(--subtle);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ============ PAY SLIP MODAL ============ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 120;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 740px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 12px;
+      padding: 24px;
+      border: 1px solid var(--border);
+    }
+    .slip-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 16px 0;
+    }
+    .slip-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .slip-table th, .slip-table td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 9px;
+    }
+    .slip-table th { background: #f1f5f9; color: #0f172a; text-align: left; }
+    .net-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: linear-gradient(90deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 1px solid #6ee7b7;
+      border-radius: 8px;
+      font-weight: 700;
+      color: #065f46;
+      margin-top: 12px;
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 900px) {
+      .mobile-toggle { display: inline-flex; }
+      .nav-bar {
+        display: none;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        right: 0;
+        background: #064e3b;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px;
+        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.25);
+      }
+      .nav-bar.mobile-open { display: flex; }
+      .submenu {
+        position: static;
+        box-shadow: none;
+        margin-top: 4px;
+        background: rgba(255, 255, 255, 0.96);
+      }
+      .nav-link.refresh-btn { margin-left: 0; justify-content: center; }
+    }
+    @media (max-width: 680px) {
+      .slip-grid { grid-template-columns: 1fr; }
+      .actions-right { margin-left: 0; }
+      .container { padding: 14px; }
+      .brand-text p { display: none; }
+    }
+
+    /* ============ PRINT STYLES ============ */
+    @media print {
+      .no-print, .site-header, .footer { display: none !important; }
+      body { background: #fff !important; color: #000 !important; font-size: 10px !important; }
+      .container { padding: 0 !important; max-width: 100% !important; }
+      .panel, .kpi, .hero-banner {
+        border: 1px solid #94a3b8 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .kpi::before { height: 2px; }
+      .table-wrap { border: none !important; overflow: visible !important; }
+      table { font-size: 9px !important; }
+      thead th {
+        background: #e2e8f0 !important;
+        color: #000 !important;
+        border: 1px solid #64748b !important;
+      }
+      tbody td, tfoot td {
+        border: 1px solid #94a3b8 !important;
+        padding: 4px 5px !important;
+      }
+      .print-header { display: block !important; }
+      .print-signatures { display: flex !important; }
+      .modal-backdrop.open {
+        position: static !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+      .modal-card { border: none !important; max-height: none !important; max-width: 100% !important; padding: 0 !important; }
+      body.printing-slip .main-app { display: none !important; }
+      @page { size: landscape; margin: 10mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-app">
+    <header class="site-header no-print">
+      <div class="header-inner">
+        <a class="brand" onclick="navigate('home')" role="button" tabindex="0">
+          <div class="brand-mark">GP</div>
+          <div class="brand-text">
+            <h1>Gram Panchayat Payroll Reports</h1>
+            <p>Employee-wise, Month-wise &amp; Financial Year Salary Statements</p>
+          </div>
+        </a>
+
+        <button class="mobile-toggle" type="button" onclick="toggleMobileNav()">Menu ▾</button>
+
+        <nav class="nav-bar" id="navBar" aria-label="Main navigation">
+          <div class="nav-item">
+            <button type="button" class="nav-link active" data-nav="home" onclick="navigate('home')">
+              Home
+            </button>
+          </div>
+
+          <div class="nav-item" id="menuReports">
+            <button type="button" class="nav-link" data-nav="reports" onclick="toggleSubmenu('menuReports', event)">
+              Reports ▾
+            </button>
+            <div class="submenu">
+              <div class="submenu-label">Salary Reports</div>
+              <button type="button" data-sub="employee" onclick="navigate('employee')">
+                <span>Employee-wise Report</span><span class="sub-hint">Ledger</span>
+              </button>
+              <button type="button" data-sub="month" onclick="navigate('month')">
+                <span>Month-wise Report</span><span class="sub-hint">Bill</span>
+              </button>
+              <button type="button" data-sub="fy" onclick="navigate('fy')">
+                <span>FY-wise Summary</span><span class="sub-hint">Annual</span>
+              </button>
+              <div class="submenu-label">Deductions &amp; Register</div>
+              <button type="button" data-sub="deductions" onclick="navigate('deductions')">
+                <span>Category-wise Deductions</span><span class="sub-hint">7 Heads</span>
+              </button>
+              <button type="button" data-sub="register" onclick="navigate('register')">
+                <span>Full 26-Column Register</span><span class="sub-hint">Raw</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="nav-item" id="menuPrint">
+            <button type="button" class="nav-link" data-nav="print" onclick="toggleSubmenu('menuPrint', event)">
+              Print Section ▾
+            </button>
+            <div class="submenu">
+              <div class="submenu-label">Print Center</div>
+              <button type="button" data-sub="print" onclick="navigate('print')">
+                <span>Open All Print Cards</span><span class="sub-hint">Hub</span>
+              </button>
+              <div class="submenu-label">Quick Print Report</div>
+              <button type="button" onclick="quickPrint('home')">
+                <span>Print Home FY Report</span><span class="sub-hint">PDF</span>
+              </button>
+              <button type="button" onclick="quickPrint('employee')">
+                <span>Print Employee Statement</span><span class="sub-hint">PDF</span>
+              </button>
+              <button type="button" onclick="quickPrint('month')">
+                <span>Print Month Payroll Bill</span><span class="sub-hint">PDF</span>
+              </button>
+              <button type="button" onclick="quickPrint('fy')">
+                <span>Print FY Annual Summary</span><span class="sub-hint">PDF</span>
+              </button>
+              <button type="button" onclick="quickPrint('deductions')">
+                <span>Print Deduction Breakdown</span><span class="sub-hint">PDF</span>
+              </button>
+              <button type="button" onclick="quickPrint('register')">
+                <span>Print Full Register</span><span class="sub-hint">PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="nav-link refresh-btn" onclick="loadAllData(true)">
+            Refresh Data
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="errorBox" class="error-box" style="display:none;"></div>
+
+      <div id="printHeader" class="print-header">
+        <h2 id="printTitle">Gram Panchayat Payroll Reports</h2>
+        <div class="print-meta" id="printMeta"></div>
+      </div>
+
+      <div id="pageRoot">
+        <div class="panel">
+          <div class="status-box">Loading live payroll data from Google Sheets...</div>
+        </div>
+      </div>
+
+      <div id="printSignatures" class="print-signatures">
+        <div class="sig-box">Prepared By</div>
+        <div class="sig-box">Verified By (Secretary / Accountant)</div>
+        <div class="sig-box">Approved By (Pradhan / DDO)</div>
+      </div>
+    </main>
+
+    <footer class="footer no-print">
+      <span id="footerInfo">Gram Panchayat Payroll Reports</span>
+      <span id="footerUpdated">Connected to Google Sheets Apps Script</span>
+    </footer>
+  </div>
+
+  <!-- Individual Printable Salary Slip Modal -->
+  <div id="slipModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="section-head no-print">
+        <h3>Individual Salary Slip</h3>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary btn-sm" onclick="printSlip()">Print Slip</button>
+          <button class="btn btn-sm" onclick="closeSlip()">Close</button>
+        </div>
+      </div>
+      <div id="slipContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // HARDCODED GOOGLE APPS SCRIPT WEB APP URL
+    // =========================================================================
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyDepOGy3GpfN1C4xWiyYYW1tESASrQUeLtSWx0G9taHRF3edum-bXi9cEvjlbEcfrLMg/exec";
+    const DEFAULT_FY = "";
+    const PORTAL_TITLE = "Gram Panchayat Payroll Reports";
+
+    const HEADERS = [
+      "SL", "NAME OF THE GP", "NAME OF THE EMPLOYEE", "DESIGNATION", "BANK",
+      "ACCOUNT NO", "IFSC", "CONSOLIDATED PAY", "BASIC", "LEVEL", "DA", "HRA",
+      "MA", "CONV ALLOW", "HILL ALLOWANCE", "GROSS", "GPF", "PF-LOAN",
+      "P. TAX", "I.TAX", "GSLI", "OVERDRAWN", "Festival Advance Recovery",
+      "NET PAY", "MONTH", "FY"
+    ];
+
+    const DEDUCTION_CATEGORIES = [
+      { key: "gpf", label: "GPF", color: "#0f766e" },
+      { key: "pfLoan", label: "PF-LOAN", color: "#4338ca" },
+      { key: "pTax", label: "P. TAX", color: "#0369a1" },
+      { key: "iTax", label: "I.TAX", color: "#d97706" },
+      { key: "gsli", label: "GSLI", color: "#6d28d9" },
+      { key: "overdrawn", label: "OVERDRAWN", color: "#be123c" },
+      { key: "festivalAdvanceRecovery", label: "Festival Advance Recovery", color: "#ea580c" }
+    ];
+
+    const FY_MONTH_RANK = {
+      apr: 1, april: 1, may: 2, jun: 3, june: 3, jul: 4, july: 4,
+      aug: 5, august: 5, sep: 6, sept: 6, september: 6,
+      oct: 7, october: 7, nov: 8, november: 8, dec: 9, december: 9,
+      jan: 10, january: 10, feb: 11, february: 11, mar: 12, march: 12
+    };
+
+    const state = {
+      page: "home",
+      fySubView: "monthly",
+      allRecords: [],
+      employees: [],
+      months: [],
+      fys: [],
+      gps: [],
+      filters: { employee: "", month: "", fy: DEFAULT_FY, gp: "", search: "" },
+      loadedAt: null,
+      slipCandidates: [],
+    };
+
+    function esc(v) {
+      return String(v == null ? "" : v)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function fmtINR(n) {
+      return new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        maximumFractionDigits: 0
+      }).format(Number(n) || 0);
+    }
+
+    function fmtNum(n) {
+      return new Intl.NumberFormat("en-IN", {
+        maximumFractionDigits: 2
+      }).format(Number(n) || 0);
+    }
+
+    function getMonthRank(m) {
+      const s = String(m || "").toLowerCase().trim();
+      if (!s) return 99;
+      const tok = s.split(/[\s\-/,_]+/)[0];
+      if (FY_MONTH_RANK[tok]) return FY_MONTH_RANK[tok];
+      for (const k in FY_MONTH_RANK) {
+        if (s.includes(k)) return FY_MONTH_RANK[k];
+      }
+      return 99;
+    }
+
+    function sortMonthsFY(list) {
+      return list.slice().sort((a, b) => {
+        const ra = getMonthRank(a), rb = getMonthRank(b);
+        return ra !== rb ? ra - rb : a.localeCompare(b);
+      });
+    }
+
+    function uniqueEmployees(rows) {
+      const set = new Set();
+      rows.forEach(r => { if (r.employeeName) set.add(r.employeeName.trim().toLowerCase()); });
+      return set.size;
+    }
+
+    function dedTotal(r) {
+      return DEDUCTION_CATEGORIES.reduce((sum, c) => sum + (Number(r[c.key]) || 0), 0);
+    }
+
+    function computeTotals(rows) {
+      const t = {
+        count: rows.length,
+        employeeCount: uniqueEmployees(rows),
+        consolidatedPay: 0, basic: 0, da: 0, hra: 0, ma: 0,
+        convAllow: 0, hillAllowance: 0, gross: 0,
+        gpf: 0, pfLoan: 0, pTax: 0, iTax: 0, gsli: 0, overdrawn: 0,
+        festivalAdvanceRecovery: 0, totalDeductions: 0, netPay: 0
+      };
+      rows.forEach(r => {
+        ["consolidatedPay","basic","da","hra","ma","convAllow","hillAllowance","gross",
+         "gpf","pfLoan","pTax","iTax","gsli","overdrawn","festivalAdvanceRecovery","netPay"]
+          .forEach(k => { t[k] += Number(r[k]) || 0; });
+        t.totalDeductions += dedTotal(r);
+      });
+      return t;
+    }
+
+    function computeDeductionSummary(rows) {
+      const map = {};
+      const cnt = {};
+      DEDUCTION_CATEGORIES.forEach(c => { map[c.key] = 0; cnt[c.key] = 0; });
+      let total = 0;
+      rows.forEach(r => {
+        DEDUCTION_CATEGORIES.forEach(c => {
+          const val = Number(r[c.key]) || 0;
+          map[c.key] += val;
+          if (val !== 0) cnt[c.key] += 1;
+          total += val;
+        });
+      });
+      const categories = DEDUCTION_CATEGORIES.map(c => ({
+        key: c.key,
+        label: c.label,
+        color: c.color,
+        entriesCount: cnt[c.key],
+        amount: map[c.key],
+        sharePercent: total > 0 ? (map[c.key] / total) * 100 : 0
+      }));
+      return { categories, totalDeductions: total, totalRows: rows.length };
+    }
+
+    function computeFyYearRows(rows) {
+      const map = {};
+      rows.forEach(r => {
+        const key = r.fy || "Unspecified";
+        if (!map[key]) map[key] = [];
+        map[key].push(r);
+      });
+      return Object.keys(map).sort((a, b) => b.localeCompare(a)).map(fy => {
+        const list = map[fy];
+        const mSet = new Set();
+        list.forEach(r => { if (r.month) mSet.add(r.month.trim().toLowerCase()); });
+        return {
+          fy,
+          monthsCount: mSet.size,
+          totals: computeTotals(list)
+        };
+      });
+    }
+
+    /* ================= NAVIGATION & SUBMENUS ================= */
+    function closeAllSubmenus() {
+      document.querySelectorAll(".nav-item.open").forEach(el => el.classList.remove("open"));
+    }
+
+    function toggleSubmenu(id, ev) {
+      if (ev) ev.stopPropagation();
+      const target = document.getElementById(id);
+      const isOpen = target.classList.contains("open");
+      closeAllSubmenus();
+      if (!isOpen) target.classList.add("open");
+    }
+
+    function toggleMobileNav() {
+      document.getElementById("navBar").classList.toggle("mobile-open");
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".nav-item")) closeAllSubmenus();
+    });
+
+    function updateActiveNav() {
+      document.querySelectorAll(".nav-link").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".submenu button").forEach(b => b.classList.remove("active"));
+
+      if (state.page === "home") {
+        document.querySelector('[data-nav="home"]').classList.add("active");
+      } else if (state.page === "print") {
+        document.querySelector('[data-nav="print"]').classList.add("active");
+        const sb = document.querySelector('[data-sub="print"]');
+        if (sb) sb.classList.add("active");
+      } else {
+        document.querySelector('[data-nav="reports"]').classList.add("active");
+        const sb = document.querySelector('[data-sub="' + state.page + '"]');
+        if (sb) sb.classList.add("active");
+      }
+    }
+
+    function navigate(page, presetFy) {
+      if (presetFy !== undefined) state.filters.fy = presetFy;
+      state.page = page;
+      closeAllSubmenus();
+      document.getElementById("navBar").classList.remove("mobile-open");
+      updateActiveNav();
+      renderPage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function quickPrint(page) {
+      navigate(page);
+      setTimeout(() => {
+        document.body.classList.remove("printing-slip");
+        window.print();
+      }, 220);
+    }
+
+    /* ================= FETCH DATA FROM WEB APP URL ================= */
+    function showError(msg) {
+      const el = document.getElementById("errorBox");
+      if (!msg) { el.style.display = "none"; el.textContent = ""; }
+      else { el.style.display = "block"; el.textContent = msg; }
+    }
+
+    async function loadAllData(nocache) {
+      const root = document.getElementById("pageRoot");
+      root.innerHTML = '<div class="panel"><div class="status-box">Loading payroll records from Google Sheets...</div></div>';
+      showError("");
+
+      try {
+        if (!WEB_APP_URL || WEB_APP_URL.includes("YOUR_DEPLOYMENT_ID")) {
+          throw new Error("Please replace WEB_APP_URL in this HTML file with your deployed Google Apps Script Web App URL.");
+        }
+        const url = new URL(WEB_APP_URL);
+        url.searchParams.set("action", "all");
+        if (nocache) url.searchParams.set("nocache", "1");
+
+        const res = await fetch(url.toString(), { method: "GET", redirect: "follow" });
+        if (!res.ok) throw new Error("HTTP " + res.status + " returned by Apps Script Web App.");
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || "Apps Script returned an error.");
+
+        state.allRecords = Array.isArray(json.records) ? json.records : [];
+        const empSet = new Set(), monSet = new Set(), fySet = new Set(), gpSet = new Set();
+        state.allRecords.forEach(r => {
+          if (r.employeeName) empSet.add(r.employeeName);
+          if (r.month) monSet.add(r.month);
+          if (r.fy) fySet.add(r.fy);
+          if (r.gpName) gpSet.add(r.gpName);
+        });
+        state.employees = [...empSet].sort((a, b) => a.localeCompare(b));
+        state.months = sortMonthsFY([...monSet]);
+        state.fys = [...fySet].sort((a, b) => b.localeCompare(a));
+        state.gps = [...gpSet].sort((a, b) => a.localeCompare(b));
+        state.loadedAt = new Date();
+
+        if (!state.filters.employee && state.employees.length) state.filters.employee = state.employees[0];
+        if (!state.filters.month && state.months.length) state.filters.month = state.months[state.months.length - 1];
+
+        document.getElementById("footerUpdated").textContent =
+          "Loaded " + state.allRecords.length + " rows · " + state.employees.length +
+          " unique employees · Updated " + state.loadedAt.toLocaleTimeString("en-IN");
+
+        renderPage();
+      } catch (err) {
+        showError(err.message);
+        root.innerHTML = '<div class="panel"><div class="status-box">Could not load data from the hardcoded Web App URL.</div></div>';
+      }
+    }
+
+    /* ================= SHARED UI BUILDERS ================= */
+    function renderFilterPanel(opts) {
+      const showEmp = opts.employee, showMonth = opts.month, showFy = opts.fy, showGp = opts.gp, showSearch = opts.search;
+      let html = '<div class="panel no-print"><div class="filters">';
+      if (showEmp) {
+        html += `<div class="field" style="min-width:240px;">
+          <label>Employee Name</label>
+          <select onchange="state.filters.employee=this.value;renderPage();">
+            ${state.employees.map(e => `<option value="${esc(e)}" ${state.filters.employee === e ? "selected" : ""}>${esc(e)}</option>`).join("")}
+          </select>
+        </div>`;
+      }
+      if (showMonth) {
+        html += `<div class="field">
+          <label>Month</label>
+          <select onchange="state.filters.month=this.value;renderPage();">
+            ${state.months.map(m => `<option value="${esc(m)}" ${state.filters.month === m ? "selected" : ""}>${esc(m)}</option>`).join("")}
+          </select>
+        </div>`;
+      }
+      if (showFy) {
+        html += `<div class="field" style="min-width:140px;">
+          <label>Financial Year (FY)</label>
+          <select onchange="state.filters.fy=this.value;renderPage();">
+            <option value="">All FYs</option>
+            ${state.fys.map(f => `<option value="${esc(f)}" ${state.filters.fy === f ? "selected" : ""}>${esc(f)}</option>`).join("")}
+          </select>
+        </div>`;
+      }
+      if (showGp) {
+        html += `<div class="field">
+          <label>Gram Panchayat (GP)</label>
+          <select onchange="state.filters.gp=this.value;renderPage();">
+            <option value="">All GPs</option>
+            ${state.gps.map(g => `<option value="${esc(g)}" ${state.filters.gp === g ? "selected" : ""}>${esc(g)}</option>`).join("")}
+          </select>
+        </div>`;
+      }
+      if (showSearch) {
+        html += `<div class="field">
+          <label>Search</label>
+          <input type="text" placeholder="Name, designation, bank..." value="${esc(state.filters.search)}" oninput="state.filters.search=this.value;renderPage();" />
+        </div>`;
+      }
+      html += `<div class="actions-right">
+        ${opts.extraBtns || ""}
+        <button class="btn" type="button" onclick="exportActiveCsv()">Export CSV</button>
+        <button class="btn btn-primary" type="button" onclick="printCurrentSection()">Print Report</button>
+      </div></div></div>`;
+      return html;
+    }
+
+    function renderDeductionTable(rows, headClass) {
+      const ds = computeDeductionSummary(rows);
+      return `
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <h2>Category-wise Deduction Breakdown</h2>
+              <div class="desc">GPF, PF-LOAN, P. TAX, I.TAX, GSLI, OVERDRAWN &amp; Festival Advance Recovery</div>
+            </div>
+            <button class="btn btn-sm no-print" type="button" onclick="exportDeductionsCsv()">Export Deductions CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead class="${headClass || "rose-head"}">
+                <tr>
+                  <th>Deduction Category</th>
+                  <th class="num">Entries</th>
+                  <th class="num">Total Amount</th>
+                  <th class="num">Share %</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${ds.categories.map(c => `<tr>
+                  <td><strong>${esc(c.label)}</strong></td>
+                  <td class="num">${fmtNum(c.entriesCount)}</td>
+                  <td class="num">${fmtINR(c.amount)}</td>
+                  <td class="num">${c.sharePercent.toFixed(1)}%</td>
+                </tr>`).join("")}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td>Total Deductions</td>
+                  <td class="num">${fmtNum(ds.totalRows)}</td>
+                  <td class="num">${fmtINR(ds.totalDeductions)}</td>
+                  <td class="num">${ds.totalDeductions > 0 ? "100.0%" : "0.0%"}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function setPrintHeader(subtitleText) {
+      document.getElementById("printTitle").textContent = PORTAL_TITLE;
+      document.getElementById("printMeta").textContent =
+        subtitleText + "  |  Printed on " + new Date().toLocaleDateString("en-IN");
+    }
+
+    function printCurrentSection() {
+      document.body.classList.remove("printing-slip");
+      window.print();
+    }
+
+    /* ================= FILTER HELPERS ================= */
+    function baseFilter(rows, useFy, useGp, useSearch) {
+      const q = (state.filters.search || "").trim().toLowerCase();
+      return rows.filter(r => {
+        if (useFy && state.filters.fy && r.fy !== state.filters.fy) return false;
+        if (useGp && state.filters.gp && r.gpName !== state.filters.gp) return false;
+        if (useSearch && q) {
+          const hit = (r.employeeName || "").toLowerCase().includes(q) ||
+            (r.designation || "").toLowerCase().includes(q) ||
+            (r.gpName || "").toLowerCase().includes(q) ||
+            (r.bank || "").toLowerCase().includes(q) ||
+            (r.accountNo || "").toLowerCase().includes(q) ||
+            (r.month || "").toLowerCase().includes(q) ||
+            (r.fy || "").toLowerCase().includes(q);
+          if (!hit) return false;
+        }
+        return true;
+      });
+    }
+
+    /* ================= PAGE ROUTER ================= */
+    function renderPage() {
+      const root = document.getElementById("pageRoot");
+      if (!state.allRecords.length) {
+        root.innerHTML = '<div class="panel"><div class="status-box">No payroll rows loaded yet. Check your Web App URL or click Refresh Data.</div></div>';
+        return;
+      }
+
+      if (state.page === "home") { renderHomePage(root); return; }
+      if (state.page === "employee") { renderEmployeePage(root); return; }
+      if (state.page === "month") { renderMonthPage(root); return; }
+      if (state.page === "fy") { renderFyPage(root); return; }
+      if (state.page === "deductions") { renderDeductionsPage(root); return; }
+      if (state.page === "register") { renderRegisterPage(root); return; }
+      if (state.page === "print") { renderPrintCenter(root); return; }
+    }
+
+    /* ================= 1. HOME PAGE (FY YEAR-WISE REPORT) ================= */
+    function renderHomePage(root) {
+      const rows = baseFilter(state.allRecords, false, true, false);
+      const totals = computeTotals(rows);
+      const fyRows = computeFyYearRows(rows);
+      const ded = computeDeductionSummary(rows);
+      const maxNet = Math.max(1, ...fyRows.map(x => x.totals.netPay));
+      const maxDed = Math.max(1, ...ded.categories.map(x => x.amount));
+
+      setPrintHeader("Home Page — Financial Year-wise Payroll Report | Employees: " + totals.employeeCount +
+        (state.filters.gp ? " | GP: " + state.filters.gp : ""));
+
+      root.innerHTML = `
+        <section class="hero-banner">
+          <div>
+            <h2>Financial Year Payroll Overview</h2>
+            <p>Live summary of <strong>${fmtNum(totals.employeeCount)} unique employees</strong> across <strong>${fmtNum(fyRows.length)} Financial Year(s)</strong> and <strong>${fmtNum(totals.count)} bill entries</strong>.</p>
+          </div>
+          <div class="hero-actions no-print">
+            ${state.gps.length > 1 ? `<select aria-label="Filter GP" onchange="state.filters.gp=this.value;renderPage();" style="height:38px;">
+              <option value="">All GPs</option>
+              ${state.gps.map(g => `<option value="${esc(g)}" ${state.filters.gp === g ? "selected" : ""}>${esc(g)}</option>`).join("")}
+            </select>` : ""}
+            <button class="btn btn-indigo" type="button" onclick="navigate('employee')">Employee Reports</button>
+            <button class="btn btn-amber" type="button" onclick="navigate('print')">Print Center</button>
+            <button class="btn btn-primary" type="button" onclick="printCurrentSection()">Print FY Overview</button>
+          </div>
+        </section>
+
+        <section class="kpi-grid">
+          <div class="kpi indigo">
+            <div class="label">Total Employees (Unique)</div>
+            <div class="value">${fmtNum(totals.employeeCount)}</div>
+            <div class="sub">Distinct names in sheet</div>
+          </div>
+          <div class="kpi teal">
+            <div class="label">Financial Years</div>
+            <div class="value">${fmtNum(fyRows.length)}</div>
+            <div class="sub">${esc(fyRows.map(x => x.fy).join(", "))}</div>
+          </div>
+          <div class="kpi blue">
+            <div class="label">Total Bill Entries</div>
+            <div class="value">${fmtNum(totals.count)}</div>
+            <div class="sub">Monthly salary records</div>
+          </div>
+          <div class="kpi amber">
+            <div class="label">Total Gross Pay</div>
+            <div class="value">${fmtINR(totals.gross)}</div>
+            <div class="sub">All earnings combined</div>
+          </div>
+          <div class="kpi rose">
+            <div class="label">Total Deductions</div>
+            <div class="value">${fmtINR(totals.totalDeductions)}</div>
+            <div class="sub">7 deduction categories</div>
+          </div>
+          <div class="kpi emerald">
+            <div class="label">Total Net Pay</div>
+            <div class="value">${fmtINR(totals.netPay)}</div>
+            <div class="sub">Disbursed amount</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="section-head">
+            <div>
+              <h2>FY Year-wise Payroll Report (with Employee Count)</h2>
+              <div class="desc">Click "Open FY" on any year to drill into Month-wise and Employee-wise breakdowns.</div>
+            </div>
+            <button class="btn btn-sm no-print" type="button" onclick="exportHomeFyCsv()">Export FY Summary CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead class="emerald-head">
+                <tr>
+                  <th>Financial Year</th>
+                  <th class="num">Employees</th>
+                  <th class="num">Months</th>
+                  <th class="num">Entries</th>
+                  <th class="num">Gross Pay</th>
+                  <th class="num">GPF</th>
+                  <th class="num">PF-LOAN</th>
+                  <th class="num">P. TAX</th>
+                  <th class="num">I.TAX</th>
+                  <th class="num">GSLI</th>
+                  <th class="num">OVERDRAWN</th>
+                  <th class="num">Fest. Adv</th>
+                  <th class="num">Total Ded.</th>
+                  <th class="num">Net Pay</th>
+                  <th class="no-print">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${fyRows.map(x => `<tr>
+                  <td><strong>${esc(x.fy)}</strong></td>
+                  <td class="num emp-count-cell">${fmtNum(x.totals.employeeCount)}</td>
+                  <td class="num">${fmtNum(x.monthsCount)}</td>
+                  <td class="num">${fmtNum(x.totals.count)}</td>
+                  <td class="num"><strong>${fmtNum(x.totals.gross)}</strong></td>
+                  <td class="num">${fmtNum(x.totals.gpf)}</td>
+                  <td class="num">${fmtNum(x.totals.pfLoan)}</td>
+                  <td class="num">${fmtNum(x.totals.pTax)}</td>
+                  <td class="num">${fmtNum(x.totals.iTax)}</td>
+                  <td class="num">${fmtNum(x.totals.gsli)}</td>
+                  <td class="num">${fmtNum(x.totals.overdrawn)}</td>
+                  <td class="num">${fmtNum(x.totals.festivalAdvanceRecovery)}</td>
+                  <td class="num">${fmtNum(x.totals.totalDeductions)}</td>
+                  <td class="num net-cell">${fmtNum(x.totals.netPay)}</td>
+                  <td class="no-print" style="white-space:nowrap;">
+                    <button class="btn btn-sm" type="button" onclick="navigate('fy', '${esc(x.fy)}')">Open FY</button>
+                  </td>
+                </tr>`).join("")}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td>Grand Total</td>
+                  <td class="num emp-count-cell">${fmtNum(totals.employeeCount)}</td>
+                  <td class="num">-</td>
+                  <td class="num">${fmtNum(totals.count)}</td>
+                  <td class="num">${fmtNum(totals.gross)}</td>
+                  <td class="num">${fmtNum(totals.gpf)}</td>
+                  <td class="num">${fmtNum(totals.pfLoan)}</td>
+                  <td class="num">${fmtNum(totals.pTax)}</td>
+                  <td class="num">${fmtNum(totals.iTax)}</td>
+                  <td class="num">${fmtNum(totals.gsli)}</td>
+                  <td class="num">${fmtNum(totals.overdrawn)}</td>
+                  <td class="num">${fmtNum(totals.festivalAdvanceRecovery)}</td>
+                  <td class="num">${fmtNum(totals.totalDeductions)}</td>
+                  <td class="num net-cell">${fmtNum(totals.netPay)}</td>
+                  <td class="no-print"></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+
+        <section class="visual-grid">
+          <div class="panel" style="margin-bottom:0;">
+            <div class="section-head"><h2>Net Pay by Financial Year</h2></div>
+            ${fyRows.map((x, idx) => {
+              const colors = ["#0f766e", "#4338ca", "#0369a1", "#d97706", "#6d28d9"];
+              const pct = Math.max(2, (x.totals.netPay / maxNet) * 100);
+              return `<div class="bar-row">
+                <div class="bar-meta">
+                  <span><strong>${esc(x.fy)}</strong> · ${fmtNum(x.totals.employeeCount)} employees</span>
+                  <span class="mono"><strong>${fmtINR(x.totals.netPay)}</strong></span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${colors[idx % colors.length]};"></div></div>
+              </div>`;
+            }).join("")}
+          </div>
+
+          <div class="panel" style="margin-bottom:0;">
+            <div class="section-head"><h2>Deductions by Category (All FYs)</h2></div>
+            ${ded.categories.map(c => {
+              const pct = c.amount > 0 ? Math.max(2, (c.amount / maxDed) * 100) : 0;
+              return `<div class="bar-row">
+                <div class="bar-meta">
+                  <span><strong>${esc(c.label)}</strong> · ${c.sharePercent.toFixed(1)}%</span>
+                  <span class="mono"><strong>${fmtINR(c.amount)}</strong></span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${c.color};"></div></div>
+              </div>`;
+            }).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    /* ================= 2. EMPLOYEE-WISE REPORT ================= */
+    function renderEmployeePage(root) {
+      const rows = baseFilter(state.allRecords, true, true, false)
+        .filter(r => !state.filters.employee || r.employeeName === state.filters.employee)
+        .sort((a, b) => a.fy !== b.fy ? a.fy.localeCompare(b.fy) : getMonthRank(a.month) - getMonthRank(b.month));
+      state.slipCandidates = rows;
+      const totals = computeTotals(rows);
+      const p = rows[0] || {};
+      setPrintHeader("Employee-wise Salary Statement: " + state.filters.employee +
+        (state.filters.fy ? " | FY: " + state.filters.fy : ""));
+
+      root.innerHTML = renderFilterPanel({ employee: true, fy: true, gp: true }) + `
+        <section class="kpi-grid">
+          <div class="kpi indigo"><div class="label">Months Paid</div><div class="value">${fmtNum(totals.count)}</div></div>
+          <div class="kpi amber"><div class="label">Total Gross Pay</div><div class="value">${fmtINR(totals.gross)}</div></div>
+          <div class="kpi rose"><div class="label">Total Deductions</div><div class="value">${fmtINR(totals.totalDeductions)}</div></div>
+          <div class="kpi emerald"><div class="label">Total Net Pay</div><div class="value">${fmtINR(totals.netPay)}</div></div>
+        </section>
+        ${renderDeductionTable(rows, "rose-head")}
+        <section class="panel">
+          ${rows.length ? `
+            <div class="profile-grid">
+              <div class="profile-item"><div class="k">Employee Name</div><div class="v">${esc(p.employeeName)}</div></div>
+              <div class="profile-item"><div class="k">Gram Panchayat</div><div class="v">${esc(p.gpName || "-")}</div></div>
+              <div class="profile-item"><div class="k">Designation</div><div class="v">${esc(p.designation || "-")}</div></div>
+              <div class="profile-item"><div class="k">Pay Level</div><div class="v">${esc(p.level || "-")}</div></div>
+              <div class="profile-item"><div class="k">Bank</div><div class="v">${esc(p.bank || "-")}</div></div>
+              <div class="profile-item"><div class="k">Account No / IFSC</div><div class="v mono">${esc(p.accountNo || "-")} / ${esc(p.ifsc || "-")}</div></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead class="indigo-head">
+                  <tr>
+                    <th>Month</th><th>FY</th><th class="num">Consol.</th><th class="num">Basic</th>
+                    <th class="num">DA</th><th class="num">HRA</th><th class="num">MA</th>
+                    <th class="num">Conv.</th><th class="num">Hill</th><th class="num">Gross</th>
+                    <th class="num">GPF</th><th class="num">PF-LOAN</th><th class="num">P. TAX</th>
+                    <th class="num">I.TAX</th><th class="num">GSLI</th><th class="num">OVERDRAWN</th>
+                    <th class="num">Fest. Adv</th><th class="num">Net Pay</th><th class="no-print">Slip</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rows.map((r, i) => `<tr>
+                    <td><strong>${esc(r.month)}</strong></td><td>${esc(r.fy)}</td>
+                    <td class="num">${fmtNum(r.consolidatedPay)}</td><td class="num">${fmtNum(r.basic)}</td>
+                    <td class="num">${fmtNum(r.da)}</td><td class="num">${fmtNum(r.hra)}</td>
+                    <td class="num">${fmtNum(r.ma)}</td><td class="num">${fmtNum(r.convAllow)}</td>
+                    <td class="num">${fmtNum(r.hillAllowance)}</td><td class="num"><strong>${fmtNum(r.gross)}</strong></td>
+                    <td class="num">${fmtNum(r.gpf)}</td><td class="num">${fmtNum(r.pfLoan)}</td>
+                    <td class="num">${fmtNum(r.pTax)}</td><td class="num">${fmtNum(r.iTax)}</td>
+                    <td class="num">${fmtNum(r.gsli)}</td><td class="num">${fmtNum(r.overdrawn)}</td>
+                    <td class="num">${fmtNum(r.festivalAdvanceRecovery)}</td>
+                    <td class="num net-cell">${fmtNum(r.netPay)}</td>
+                    <td class="no-print"><button class="btn btn-sm" type="button" onclick="openSlip(${i})">Slip</button></td>
+                  </tr>`).join("")}
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="2">Total (${totals.count} months)</td>
+                    <td class="num">${fmtNum(totals.consolidatedPay)}</td><td class="num">${fmtNum(totals.basic)}</td>
+                    <td class="num">${fmtNum(totals.da)}</td><td class="num">${fmtNum(totals.hra)}</td>
+                    <td class="num">${fmtNum(totals.ma)}</td><td class="num">${fmtNum(totals.convAllow)}</td>
+                    <td class="num">${fmtNum(totals.hillAllowance)}</td><td class="num">${fmtNum(totals.gross)}</td>
+                    <td class="num">${fmtNum(totals.gpf)}</td><td class="num">${fmtNum(totals.pfLoan)}</td>
+                    <td class="num">${fmtNum(totals.pTax)}</td><td class="num">${fmtNum(totals.iTax)}</td>
+                    <td class="num">${fmtNum(totals.gsli)}</td><td class="num">${fmtNum(totals.overdrawn)}</td>
+                    <td class="num">${fmtNum(totals.festivalAdvanceRecovery)}</td>
+                    <td class="num net-cell">${fmtNum(totals.netPay)}</td><td class="no-print"></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          ` : '<div class="status-box">No records match the selected employee and filters.</div>'}
+        </section>
+      `;
+    }
+
+    /* ================= 3. MONTH-WISE REPORT ================= */
+    function renderMonthPage(root) {
+      const rows = baseFilter(state.allRecords, true, true, true)
+        .filter(r => !state.filters.month || r.month === state.filters.month)
+        .sort((a, b) => a.gpName !== b.gpName ? a.gpName.localeCompare(b.gpName) : a.employeeName.localeCompare(b.employeeName));
+      state.slipCandidates = rows;
+      const totals = computeTotals(rows);
+      setPrintHeader("Month-wise Payroll Bill: " + state.filters.month +
+        (state.filters.fy ? " | FY: " + state.filters.fy : "") + " | Employees: " + totals.employeeCount);
+
+      root.innerHTML = renderFilterPanel({ month: true, fy: true, gp: true, search: true }) + `
+        <section class="kpi-grid">
+          <div class="kpi indigo"><div class="label">Employees Paid</div><div class="value">${fmtNum(totals.employeeCount)}</div></div>
+          <div class="kpi amber"><div class="label">Total Gross Pay</div><div class="value">${fmtINR(totals.gross)}</div></div>
+          <div class="kpi rose"><div class="label">Total Deductions</div><div class="value">${fmtINR(totals.totalDeductions)}</div></div>
+          <div class="kpi emerald"><div class="label">Total Net Pay</div><div class="value">${fmtINR(totals.netPay)}</div></div>
+        </section>
+        ${renderDeductionTable(rows, "rose-head")}
+        <section class="panel">
+          <div class="section-head"><h2>${esc(state.filters.month)} Payroll Bill (${fmtNum(totals.employeeCount)} employees)</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead class="blue-head">
+                <tr>
+                  <th>SL</th><th>GP</th><th>Employee</th><th>Designation</th><th>Bank / Account / IFSC</th>
+                  <th class="num">Gross</th><th class="num">GPF</th><th class="num">PF-LOAN</th>
+                  <th class="num">P. TAX</th><th class="num">I.TAX</th><th class="num">GSLI</th>
+                  <th class="num">OVERDRAWN</th><th class="num">Fest. Adv</th>
+                  <th class="num">Total Ded.</th><th class="num">Net Pay</th><th class="no-print">Slip</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map((r, i) => `<tr>
+                  <td class="mono">${esc(r.sl)}</td><td>${esc(r.gpName)}</td>
+                  <td><strong>${esc(r.employeeName)}</strong></td><td>${esc(r.designation)}</td>
+                  <td class="mono">${esc(r.bank)} · ${esc(r.accountNo)} · ${esc(r.ifsc)}</td>
+                  <td class="num">${fmtNum(r.gross)}</td><td class="num">${fmtNum(r.gpf)}</td>
+                  <td class="num">${fmtNum(r.pfLoan)}</td><td class="num">${fmtNum(r.pTax)}</td>
+                  <td class="num">${fmtNum(r.iTax)}</td><td class="num">${fmtNum(r.gsli)}</td>
+                  <td class="num">${fmtNum(r.overdrawn)}</td><td class="num">${fmtNum(r.festivalAdvanceRecovery)}</td>
+                  <td class="num">${fmtNum(dedTotal(r))}</td><td class="num net-cell">${fmtNum(r.netPay)}</td>
+                  <td class="no-print"><button class="btn btn-sm" type="button" onclick="openSlip(${i})">Slip</button></td>
+                </tr>`).join("")}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="5">Grand Total (${totals.employeeCount} employees)</td>
+                  <td class="num">${fmtNum(totals.gross)}</td><td class="num">${fmtNum(totals.gpf)}</td>
+                  <td class="num">${fmtNum(totals.pfLoan)}</td><td class="num">${fmtNum(totals.pTax)}</td>
+                  <td class="num">${fmtNum(totals.iTax)}</td><td class="num">${fmtNum(totals.gsli)}</td>
+                  <td class="num">${fmtNum(totals.overdrawn)}</td><td class="num">${fmtNum(totals.festivalAdvanceRecovery)}</td>
+                  <td class="num">${fmtNum(totals.totalDeductions)}</td><td class="num net-cell">${fmtNum(totals.netPay)}</td>
+                  <td class="no-print"></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    /* ================= 4. FY-WISE SUMMARY REPORT ================= */
+    function renderFyPage(root) {
+      const rows = baseFilter(state.allRecords, true, true, false);
+      const totals = computeTotals(rows);
+      const monthMap = {}, empMap = {};
+      rows.forEach(r => {
+        const mk = r.month || "Unspecified";
+        if (!monthMap[mk]) monthMap[mk] = [];
+        monthMap[mk].push(r);
+        const ek = r.employeeName || "Unspecified";
+        if (!empMap[ek]) empMap[ek] = [];
+        empMap[ek].push(r);
+      });
+      const mList = sortMonthsFY(Object.keys(monthMap)).map(m => ({ month: m, totals: computeTotals(monthMap[m]) }));
+      const eList = Object.keys(empMap).sort((a, b) => a.localeCompare(b)).map(emp => ({
+        employeeName: emp,
+        gpName: empMap[emp][0].gpName,
+        designation: empMap[emp][0].designation,
+        totals: computeTotals(empMap[emp])
+      }));
+
+      setPrintHeader("Financial Year Summary: " + (state.filters.fy || "All FYs") +
+        " | Employees: " + totals.employeeCount + " | Entries: " + totals.count);
+
+      root.innerHTML = renderFilterPanel({ fy: true, gp: true }) + `
+        <section class="kpi-grid">
+          <div class="kpi indigo"><div class="label">Unique Employees</div><div class="value">${fmtNum(totals.employeeCount)}</div></div>
+          <div class="kpi blue"><div class="label">Bill Entries</div><div class="value">${fmtNum(totals.count)}</div></div>
+          <div class="kpi amber"><div class="label">Total Gross Pay</div><div class="value">${fmtINR(totals.gross)}</div></div>
+          <div class="kpi rose"><div class="label">Total Deductions</div><div class="value">${fmtINR(totals.totalDeductions)}</div></div>
+          <div class="kpi emerald"><div class="label">Total Net Pay</div><div class="value">${fmtINR(totals.netPay)}</div></div>
+        </section>
+        ${renderDeductionTable(rows, "rose-head")}
+        <section class="panel">
+          <div class="section-head">
+            <h2>FY Summary · ${esc(state.filters.fy || "All Financial Years")}</h2>
+            <div class="subtabs no-print">
+              <button type="button" class="subtab ${state.fySubView === "monthly" ? "active" : ""}" onclick="state.fySubView='monthly';renderPage();">Month-wise Breakdown</button>
+              <button type="button" class="subtab ${state.fySubView === "employee" ? "active" : ""}" onclick="state.fySubView='employee';renderPage();">Employee-wise Annual</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            ${state.fySubView === "monthly" ? `
+              <table>
+                <thead class="emerald-head">
+                  <tr>
+                    <th>Month</th><th class="num">Employees</th><th class="num">Entries</th>
+                    <th class="num">Gross</th><th class="num">GPF</th><th class="num">PF-LOAN</th>
+                    <th class="num">P. TAX</th><th class="num">I.TAX</th><th class="num">GSLI</th>
+                    <th class="num">OVERDRAWN</th><th class="num">Fest. Adv</th>
+                    <th class="num">Total Ded.</th><th class="num">Net Pay</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${mList.map(m => `<tr>
+                    <td><strong>${esc(m.month)}</strong></td>
+                    <td class="num emp-count-cell">${fmtNum(m.totals.employeeCount)}</td>
+                    <td class="num">${fmtNum(m.totals.count)}</td>
+                    <td class="num"><strong>${fmtNum(m.totals.gross)}</strong></td>
+                    <td class="num">${fmtNum(m.totals.gpf)}</td><td class="num">${fmtNum(m.totals.pfLoan)}</td>
+                    <td class="num">${fmtNum(m.totals.pTax)}</td><td class="num">${fmtNum(m.totals.iTax)}</td>
+                    <td class="num">${fmtNum(m.totals.gsli)}</td><td class="num">${fmtNum(m.totals.overdrawn)}</td>
+                    <td class="num">${fmtNum(m.totals.festivalAdvanceRecovery)}</td>
+                    <td class="num">${fmtNum(m.totals.totalDeductions)}</td>
+                    <td class="num net-cell">${fmtNum(m.totals.netPay)}</td>
+                  </tr>`).join("")}
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td>FY Total</td>
+                    <td class="num emp-count-cell">${fmtNum(totals.employeeCount)}</td>
+                    <td class="num">${fmtNum(totals.count)}</td>
+                    <td class="num">${fmtNum(totals.gross)}</td>
+                    <td class="num">${fmtNum(totals.gpf)}</td><td class="num">${fmtNum(totals.pfLoan)}</td>
+                    <td class="num">${fmtNum(totals.pTax)}</td><td class="num">${fmtNum(totals.iTax)}</td>
+                    <td class="num">${fmtNum(totals.gsli)}</td><td class="num">${fmtNum(totals.overdrawn)}</td>
+                    <td class="num">${fmtNum(totals.festivalAdvanceRecovery)}</td>
+                    <td class="num">${fmtNum(totals.totalDeductions)}</td>
+                    <td class="num net-cell">${fmtNum(totals.netPay)}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            ` : `
+              <table>
+                <thead class="indigo-head">
+                  <tr>
+                    <th>Employee</th><th>GP</th><th>Designation</th><th class="num">Months</th>
+                    <th class="num">Gross</th><th class="num">GPF</th><th class="num">PF-LOAN</th>
+                    <th class="num">P. TAX</th><th class="num">I.TAX</th><th class="num">GSLI</th>
+                    <th class="num">OVERDRAWN</th><th class="num">Fest. Adv</th>
+                    <th class="num">Total Ded.</th><th class="num">Net Pay</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${eList.map(e => `<tr>
+                    <td><strong>${esc(e.employeeName)}</strong></td><td>${esc(e.gpName)}</td><td>${esc(e.designation)}</td>
+                    <td class="num">${fmtNum(e.totals.count)}</td>
+                    <td class="num"><strong>${fmtNum(e.totals.gross)}</strong></td>
+                    <td class="num">${fmtNum(e.totals.gpf)}</td><td class="num">${fmtNum(e.totals.pfLoan)}</td>
+                    <td class="num">${fmtNum(e.totals.pTax)}</td><td class="num">${fmtNum(e.totals.iTax)}</td>
+                    <td class="num">${fmtNum(e.totals.gsli)}</td><td class="num">${fmtNum(e.totals.overdrawn)}</td>
+                    <td class="num">${fmtNum(e.totals.festivalAdvanceRecovery)}</td>
+                    <td class="num">${fmtNum(e.totals.totalDeductions)}</td>
+                    <td class="num net-cell">${fmtNum(e.totals.netPay)}</td>
+                  </tr>`).join("")}
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="3">Grand Total (${eList.length} employees)</td>
+                    <td class="num">${fmtNum(totals.count)}</td>
+                    <td class="num">${fmtNum(totals.gross)}</td>
+                    <td class="num">${fmtNum(totals.gpf)}</td><td class="num">${fmtNum(totals.pfLoan)}</td>
+                    <td class="num">${fmtNum(totals.pTax)}</td><td class="num">${fmtNum(totals.iTax)}</td>
+                    <td class="num">${fmtNum(totals.gsli)}</td><td class="num">${fmtNum(totals.overdrawn)}</td>
+                    <td class="num">${fmtNum(totals.festivalAdvanceRecovery)}</td>
+                    <td class="num">${fmtNum(totals.totalDeductions)}</td>
+                    <td class="num net-cell">${fmtNum(totals.netPay)}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            `}
+          </div>
+        </section>
+      `;
+    }
+
+    /* ================= 5. CATEGORY-WISE DEDUCTIONS PAGE ================= */
+    function renderDeductionsPage(root) {
+      const rows = baseFilter(state.allRecords, true, true, true);
+      const totals = computeTotals(rows);
+      const ded = computeDeductionSummary(rows);
+      const maxAmt = Math.max(1, ...ded.categories.map(x => x.amount));
+      setPrintHeader("Category-wise Deductions Report | FY: " + (state.filters.fy || "All FYs") +
+        " | Employees: " + totals.employeeCount);
+
+      root.innerHTML = renderFilterPanel({ fy: true, gp: true, search: true }) + `
+        <section class="kpi-grid">
+          <div class="kpi indigo"><div class="label">Employees Covered</div><div class="value">${fmtNum(totals.employeeCount)}</div></div>
+          <div class="kpi blue"><div class="label">Bill Entries</div><div class="value">${fmtNum(totals.count)}</div></div>
+          <div class="kpi rose"><div class="label">Total Deductions</div><div class="value">${fmtINR(totals.totalDeductions)}</div></div>
+          <div class="kpi emerald"><div class="label">Total Net Pay</div><div class="value">${fmtINR(totals.netPay)}</div></div>
+        </section>
+        ${renderDeductionTable(rows, "rose-head")}
+        <section class="panel">
+          <div class="section-head"><h2>Visual Split Across 7 Deduction Categories</h2></div>
+          ${ded.categories.map(c => {
+            const pct = c.amount > 0 ? Math.max(2, (c.amount / maxAmt) * 100) : 0;
+            return `<div class="bar-row">
+              <div class="bar-meta">
+                <span><strong>${esc(c.label)}</strong> · ${fmtNum(c.entriesCount)} entries · ${c.sharePercent.toFixed(1)}%</span>
+                <span class="mono"><strong>${fmtINR(c.amount)}</strong></span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${c.color};"></div></div>
+            </div>`;
+          }).join("")}
+        </section>
+      `;
+    }
+
+    /* ================= 6. FULL 26-COLUMN REGISTER ================= */
+    function renderRegisterPage(root) {
+      const rows = baseFilter(state.allRecords, true, true, true);
+      state.slipCandidates = rows;
+      const totals = computeTotals(rows);
+      setPrintHeader("Full 26-Column Payroll Register | FY: " + (state.filters.fy || "All FYs") +
+        " | Employees: " + totals.employeeCount + " | Rows: " + totals.count);
+
+      root.innerHTML = renderFilterPanel({ fy: true, gp: true, search: true }) + `
+        <section class="kpi-grid">
+          <div class="kpi indigo"><div class="label">Unique Employees</div><div class="value">${fmtNum(totals.employeeCount)}</div></div>
+          <div class="kpi blue"><div class="label">Matching Rows</div><div class="value">${fmtNum(totals.count)}</div></div>
+          <div class="kpi amber"><div class="label">Total Gross Pay</div><div class="value">${fmtINR(totals.gross)}</div></div>
+          <div class="kpi rose"><div class="label">Total Deductions</div><div class="value">${fmtINR(totals.totalDeductions)}</div></div>
+          <div class="kpi emerald"><div class="label">Total Net Pay</div><div class="value">${fmtINR(totals.netPay)}</div></div>
+        </section>
+        ${renderDeductionTable(rows, "rose-head")}
+        <section class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  ${HEADERS.map((h, i) => `<th class="${i >= 7 && i !== 9 && i < 24 ? "num" : ""}">${esc(h)}</th>`).join("")}
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(r => `<tr>
+                  <td class="mono">${esc(r.sl)}</td><td>${esc(r.gpName)}</td>
+                  <td><strong>${esc(r.employeeName)}</strong></td><td>${esc(r.designation)}</td>
+                  <td>${esc(r.bank)}</td><td class="mono">${esc(r.accountNo)}</td><td class="mono">${esc(r.ifsc)}</td>
+                  <td class="num">${fmtNum(r.consolidatedPay)}</td><td class="num">${fmtNum(r.basic)}</td>
+                  <td>${esc(r.level)}</td><td class="num">${fmtNum(r.da)}</td><td class="num">${fmtNum(r.hra)}</td>
+                  <td class="num">${fmtNum(r.ma)}</td><td class="num">${fmtNum(r.convAllow)}</td>
+                  <td class="num">${fmtNum(r.hillAllowance)}</td><td class="num"><strong>${fmtNum(r.gross)}</strong></td>
+                  <td class="num">${fmtNum(r.gpf)}</td><td class="num">${fmtNum(r.pfLoan)}</td>
+                  <td class="num">${fmtNum(r.pTax)}</td><td class="num">${fmtNum(r.iTax)}</td>
+                  <td class="num">${fmtNum(r.gsli)}</td><td class="num">${fmtNum(r.overdrawn)}</td>
+                  <td class="num">${fmtNum(r.festivalAdvanceRecovery)}</td>
+                  <td class="num net-cell">${fmtNum(r.netPay)}</td>
+                  <td>${esc(r.month)}</td><td>${esc(r.fy)}</td>
+                </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    /* ================= 7. DEDICATED PRINT CENTER ================= */
+    function renderPrintCenter(root) {
+      const totals = computeTotals(state.allRecords);
+      const cards = [
+        { id: "home", title: "Home FY Year-wise Report", color: "#0f766e", desc: "Complete Financial Year comparison table with unique employee counts, all 7 deduction totals, and visual charts." },
+        { id: "employee", title: "Employee-wise Salary Statement", color: "#4338ca", desc: "Individual employee monthly salary ledger with bank account details, deduction breakdown, and individual salary slips." },
+        { id: "month", title: "Month-wise Payroll Bill", color: "#0369a1", desc: "Complete monthly payroll bill formatted in landscape with bank details, split deductions, and signature blocks." },
+        { id: "fy", title: "FY-wise Annual Summary", color: "#d97706", desc: "April–March monthly breakdown and employee-wise annual totals for the selected Financial Year." },
+        { id: "deductions", title: "Category-wise Deduction Report", color: "#be123c", desc: "Focused printable summary for GPF, PF-LOAN, P. TAX, I.TAX, GSLI, OVERDRAWN, and Festival Advance Recovery." },
+        { id: "register", title: "Full 26-Column Register", color: "#334155", desc: "Printable master payroll register containing every single header column from the DATA sheet." }
+      ];
+
+      root.innerHTML = `
+        <section class="hero-banner">
+          <div>
+            <h2>Print Section &amp; PDF Center</h2>
+            <p>Each report includes an official Gram Panchayat header, active filter details, employee count (${fmtNum(totals.employeeCount)}), and signature blocks for Prepared / Verified / Approved.</p>
+          </div>
+        </section>
+        <section class="print-grid">
+          ${cards.map(c => `
+            <div class="print-card" style="--card-accent:${c.color};">
+              <h3>${esc(c.title)}</h3>
+              <p>${esc(c.desc)}</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-sm" type="button" onclick="navigate('${c.id}')">Open View</button>
+                <button class="btn btn-primary btn-sm" type="button" onclick="quickPrint('${c.id}')">Print / Save PDF</button>
+              </div>
+            </div>
+          `).join("")}
+        </section>
+      `;
+    }
+
+    /* ================= SALARY SLIP MODAL ================= */
+    function openSlip(idx) {
+      const r = state.slipCandidates[idx];
+      if (!r) return;
+      const totalDed = dedTotal(r);
+      document.getElementById("slipContent").innerHTML = `
+        <div style="text-align:center;border-bottom:2px solid #0f172a;padding-bottom:10px;margin-bottom:14px;">
+          <h2 style="font-size:18px;">${esc(r.gpName || PORTAL_TITLE)}</h2>
+          <div style="font-size:12px;color:#475569;margin-top:2px;">SALARY SLIP — ${esc(r.month)} (FY ${esc(r.fy)})</div>
+        </div>
+        <div class="profile-grid">
+          <div class="profile-item"><div class="k">Employee Name</div><div class="v">${esc(r.employeeName)}</div></div>
+          <div class="profile-item"><div class="k">Designation</div><div class="v">${esc(r.designation)}</div></div>
+          <div class="profile-item"><div class="k">Pay Level</div><div class="v">${esc(r.level || "-")}</div></div>
+          <div class="profile-item"><div class="k">Bank</div><div class="v">${esc(r.bank)}</div></div>
+          <div class="profile-item"><div class="k">Account No</div><div class="v mono">${esc(r.accountNo)}</div></div>
+          <div class="profile-item"><div class="k">IFSC</div><div class="v mono">${esc(r.ifsc)}</div></div>
+        </div>
+        <div class="slip-grid">
+          <table class="slip-table">
+            <thead><tr><th>Earnings</th><th class="num">Amount (₹)</th></tr></thead>
+            <tbody>
+              <tr><td>Consolidated Pay</td><td class="num">${fmtNum(r.consolidatedPay)}</td></tr>
+              <tr><td>Basic Pay</td><td class="num">${fmtNum(r.basic)}</td></tr>
+              <tr><td>DA</td><td class="num">${fmtNum(r.da)}</td></tr>
+              <tr><td>HRA</td><td class="num">${fmtNum(r.hra)}</td></tr>
+              <tr><td>MA</td><td class="num">${fmtNum(r.ma)}</td></tr>
+              <tr><td>Conv. Allowance</td><td class="num">${fmtNum(r.convAllow)}</td></tr>
+              <tr><td>Hill Allowance</td><td class="num">${fmtNum(r.hillAllowance)}</td></tr>
+              <tr><th>Gross Pay</th><th class="num">${fmtNum(r.gross)}</th></tr>
+            </tbody>
+          </table>
+          <table class="slip-table">
+            <thead><tr><th>Deductions</th><th class="num">Amount (₹)</th></tr></thead>
+            <tbody>
+              <tr><td>GPF</td><td class="num">${fmtNum(r.gpf)}</td></tr>
+              <tr><td>PF-LOAN</td><td class="num">${fmtNum(r.pfLoan)}</td></tr>
+              <tr><td>P. TAX</td><td class="num">${fmtNum(r.pTax)}</td></tr>
+              <tr><td>I.TAX</td><td class="num">${fmtNum(r.iTax)}</td></tr>
+              <tr><td>GSLI</td><td class="num">${fmtNum(r.gsli)}</td></tr>
+              <tr><td>OVERDRAWN</td><td class="num">${fmtNum(r.overdrawn)}</td></tr>
+              <tr><td>Festival Advance Recovery</td><td class="num">${fmtNum(r.festivalAdvanceRecovery)}</td></tr>
+              <tr><th>Total Deductions</th><th class="num">${fmtNum(totalDed)}</th></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="net-banner">
+          <span>Net Pay Disbursed</span>
+          <span class="mono" style="font-size:18px;">${fmtINR(r.netPay)}</span>
+        </div>
+      `;
+      document.getElementById("slipModal").classList.add("open");
+    }
+
+    function closeSlip() {
+      document.getElementById("slipModal").classList.remove("open");
+      document.body.classList.remove("printing-slip");
+    }
+
+    function printSlip() {
+      document.body.classList.add("printing-slip");
+      window.print();
+      setTimeout(() => document.body.classList.remove("printing-slip"), 300);
+    }
+
+    /* ================= CSV EXPORTS ================= */
+    function downloadCsv(lines, filename) {
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+    function csvEsc(v) {
+      const s = String(v == null ? "" : v);
+      return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }
+
+    function exportHomeFyCsv() {
+      const fyRows = computeFyYearRows(baseFilter(state.allRecords, false, true, false));
+      const lines = [["FY","Unique Employees","Months","Entries","Gross","GPF","PF-LOAN","P. TAX","I.TAX","GSLI","OVERDRAWN","Festival Advance Recovery","Total Deductions","Net Pay"].map(csvEsc).join(",")];
+      fyRows.forEach(x => {
+        const t = x.totals;
+        lines.push([x.fy,t.employeeCount,x.monthsCount,t.count,t.gross,t.gpf,t.pfLoan,t.pTax,t.iTax,t.gsli,t.overdrawn,t.festivalAdvanceRecovery,t.totalDeductions,t.netPay].map(csvEsc).join(","));
+      });
+      downloadCsv(lines, "fy-year-wise-summary.csv");
+    }
+
+    function exportDeductionsCsv() {
+      let rows = state.allRecords;
+      if (state.page === "employee") rows = baseFilter(rows, true, true, false).filter(r => !state.filters.employee || r.employeeName === state.filters.employee);
+      else if (state.page === "month") rows = baseFilter(rows, true, true, true).filter(r => !state.filters.month || r.month === state.filters.month);
+      else rows = baseFilter(rows, true, true, true);
+      const ds = computeDeductionSummary(rows);
+      const lines = [["Deduction Category","Entries","Total Amount","Share %"].map(csvEsc).join(",")];
+      ds.categories.forEach(c => lines.push([c.label,c.entriesCount,c.amount,c.sharePercent.toFixed(2)].map(csvEsc).join(",")));
+      lines.push(["TOTAL DEDUCTIONS",ds.totalRows,ds.totalDeductions,ds.totalDeductions > 0 ? "100.00" : "0.00"].map(csvEsc).join(","));
+      downloadCsv(lines, state.page + "-deductions-summary.csv");
+    }
+
+    function exportActiveCsv() {
+      let rows = state.allRecords;
+      if (state.page === "employee") rows = baseFilter(rows, true, true, false).filter(r => !state.filters.employee || r.employeeName === state.filters.employee);
+      else if (state.page === "month") rows = baseFilter(rows, true, true, true).filter(r => !state.filters.month || r.month === state.filters.month);
+      else rows = baseFilter(rows, true, true, true);
+
+      const lines = [HEADERS.map(csvEsc).join(",")];
+      rows.forEach(r => {
+        lines.push([
+          r.sl,r.gpName,r.employeeName,r.designation,r.bank,r.accountNo,r.ifsc,
+          r.consolidatedPay,r.basic,r.level,r.da,r.hra,r.ma,r.convAllow,r.hillAllowance,
+          r.gross,r.gpf,r.pfLoan,r.pTax,r.iTax,r.gsli,r.overdrawn,r.festivalAdvanceRecovery,
+          r.netPay,r.month,r.fy
+        ].map(csvEsc).join(","));
+      });
+      downloadCsv(lines, state.page + "-payroll-report.csv");
+    }
+
+    updateActiveNav();
+    loadAllData(false);
+  </script>
+</body>
+</html>
